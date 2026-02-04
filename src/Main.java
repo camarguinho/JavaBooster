@@ -74,6 +74,12 @@ public class Main {
         };
     }
 
+    /**
+     * Pattern Matching no instanceof
+     *
+     * Quando usar
+     * 1. Quando quer eliminar casts
+     */
     private static void learningPatternMatchOnInstanceOf(Object obj) {
         if(obj instanceof String s) {
             System.out.println(s.toUpperCase());
