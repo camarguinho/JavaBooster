@@ -6,6 +6,7 @@ public class Main {
         //learningRecords();
         //System.out.println(learningPatternMatchOnSwitch(1));
         //learningPatternMatchOnInstanceOf("Camargo");
+        learningTextBlocks();
     }
 
     /**
@@ -87,4 +88,30 @@ public class Main {
             System.out.println("Não é String");
         }
     }
+
+    /**
+     * Text Blocks — Strings multilinha (Java 15+)
+     *
+     * Motivação:
+     * -Eliminar concatenações e escapes desnecessários.
+     * -Ótimo para JSON, SQL, HTML, XML, templates.
+     *
+     * Quando usar:
+     * SQL / JSON / HTML / Templates de e-mail / Logs estruturados
+     *
+     * Quando evitar:
+     * -Strings curtas
+     * -Quando precisa de interpolação (Java ainda não tem nativamente)
+     */
+    private static void learningTextBlocks(){
+        String json = """
+                {
+                    "nome": "Camargo",
+                    "idade": 35
+                }
+                """;
+
+        System.out.println(json);
+    }
+
 }
