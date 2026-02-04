@@ -4,6 +4,8 @@ public class Main {
     public static void main(String[] args) {
         //learningVar();
         //learningRecords();
+        //System.out.println(learningPatternMatchOnSwitch(1));
+        //learningPatternMatchOnInstanceOf("Camargo");
     }
 
     /**
@@ -49,5 +51,34 @@ public class Main {
     private static void learningRecords() {
         var user = new Usuario("Camargo", 35);
         System.out.println(user);
+    }
+
+    /**
+     * Pattern Matching no switch (Java 17+)
+     *
+     * Quando usar
+     * 1. Quando precisa tratar múltiplos tipos
+     * 2. Quando quer eliminar casts
+     * 3. Quando quer switches mais expressivos
+     *
+     * Quando evitar
+     * 1. Em lógica muito complexa dentro do switch
+     * 2. Quando o polimorfismo resolveria melhor
+     */
+    private static String learningPatternMatchOnSwitch(Object obj) {
+        return switch (obj) {
+            case Integer i -> "Numero: " + i;
+            case String s -> "Texto:  " + s.toUpperCase();
+            case null -> "Nulo";
+            default -> "Desconhecido";
+        };
+    }
+
+    private static void learningPatternMatchOnInstanceOf(Object obj) {
+        if(obj instanceof String s) {
+            System.out.println(s.toUpperCase());
+        } else {
+            System.out.println("Não é String");
+        }
     }
 }
