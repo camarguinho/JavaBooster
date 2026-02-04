@@ -1,3 +1,5 @@
+import java.util.concurrent.Executors;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -6,7 +8,8 @@ public class Main {
         //learningRecords();
         //System.out.println(learningPatternMatchOnSwitch(1));
         //learningPatternMatchOnInstanceOf("Camargo");
-        learningTextBlocks();
+        //learningTextBlocks();
+        learningVirtualThreads();
     }
 
     /**
@@ -112,6 +115,41 @@ public class Main {
                 """;
 
         System.out.println(json);
+    }
+
+    /**
+     * Virtual Threads — concorrência leve (Java 21)
+     *
+     * Motivação
+     * -Resolver o problema clássico do Java: threads são pesadas.
+     * -Resolver o caos de callbacks futures, cancelamentos dificeis, erros perdidos.
+     *
+     * Virtual Threads:
+     * 1. são extremamente leves
+     * 2. permitem milhões de execuções concorrentes
+     * 3. simplificam IO-bound sem precisar de reatividade
+     *
+     * Quando usar:
+     * 1. IO-bound (chamadas HTTP, DB)
+     * 2. Servidores web
+     * 3. Workers de alta concorrência
+     * 4. Substituir reatividade quando ela complica demais
+     *
+     * Quando evitar:
+     * 1. Tarefas CPU-bound (não trazem ganho)
+     * 2. Quando precisa de controle fino de threads nativas
+     */
+    public static void learningVirtualThreads(){
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 1000; i++) {
+                executor.submit(() -> {
+                    Thread.sleep(100);
+                    long id = Thread.currentThread().threadId();
+                    System.out.println("Executando em virtual thread" + id);
+                    return "ok";
+                });
+            }
+        }
     }
 
 }
